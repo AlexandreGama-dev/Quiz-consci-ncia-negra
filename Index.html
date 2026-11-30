@@ -32,4 +32,99 @@ h1 span{color:var(--yel)}
 .opt.no{border-color:var(--red);background:rgba(214,40,40,.18)}.opt.no b{background:var(--red);color:#fff}
 .opt:disabled{cursor:default}
 .fb{border-left:5px solid var(--yel);background:rgba(247,181,0,.1);border-radius:8px;padding:12px 14px;margin-top:8px}
-.
+.fb strong{display:block;margin-bottom:4px}
+.fb.ok{border-color:var(--grn)}.fb.no{border-color:var(--red)}
+.center{text-align:center}
+.big{font-size:3.2rem;font-weight:800;color:var(--yel);margin:6px 0;line-height:1}
+.msg{color:var(--mute)}
+p{margin:.5em 0}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<div class="wrap">
+  <h1>Quiz <span>Consciência Negra</span></h1>
+
+  <section id="start" class="card center">
+    <p style="font-size:1.1rem">20 de novembro é dia de lembrar, aprender e valorizar a história, a cultura e a luta da população negra no Brasil.</p>
+    <p class="msg">10 perguntas · 3 níveis de dificuldade · explicação após cada resposta</p>
+    <button class="btn" id="go">Começar o quiz</button>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="top"><span id="num"></span><span id="lvl" class="tag"></span><span id="pts"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+    <div class="q" id="q"></div>
+    <div id="opts"></div>
+    <div id="fb" class="fb hidden"></div>
+    <button class="btn hidden" id="next">Próxima pergunta</button>
+  </section>
+
+  <section id="end" class="card center hidden">
+    <p class="msg">Resultado final</p>
+    <div class="big" id="pct"></div>
+    <p id="score" style="font-size:1.2rem;font-weight:700"></p>
+    <p id="final" class="msg"></p>
+    <button class="btn" id="again">Reiniciar quiz</button>
+  </section>
+</div>
+<script>
+var Q=[
+{l:"f",q:"Em que data é celebrado o Dia Nacional da Consciência Negra?",o:["13 de maio","20 de novembro","7 de setembro","21 de março"],a:1,e:"É 20 de novembro, data da morte de Zumbi dos Palmares, em 1695. Desde 2023, o Dia da Consciência Negra é feriado nacional."},
+{l:"f",q:"Zumbi dos Palmares foi líder de qual comunidade?",o:["Quilombo dos Palmares","Canudos","Missões Jesuíticas","Contestado"],a:0,e:"Zumbi foi o último grande líder do Quilombo dos Palmares, na Serra da Barriga, atual Alagoas. Palmares resistiu por quase um século."},
+{l:"f",q:"O que é um quilombo?",o:["Um tipo de navio negreiro","Uma festa religiosa","Uma comunidade de resistência formada por pessoas que fugiram da escravidão","Um imposto colonial"],a:2,e:"Quilombos eram comunidades de pessoas escravizadas que fugiam e criavam espaços de liberdade. Hoje, comunidades quilombolas têm direito à terra garantido pela Constituição."},
+{l:"f",q:"Quem foi Dandara?",o:["Rainha de Portugal","Guerreira de Palmares, companheira de Zumbi","Primeira presidente do Brasil","Escritora do século XX"],a:1,e:"Dandara foi uma guerreira do Quilombo dos Palmares, símbolo da resistência das mulheres negras. Segundo a tradição, preferiu a morte a voltar à escravidão."},
+{l:"m",q:"Em que ano a escravidão foi oficialmente abolida no Brasil, com a Lei Áurea?",o:["1822","1850","1888","1889"],a:2,e:"A Lei Áurea é de 13 de maio de 1888. O Brasil foi o último país das Américas a abolir a escravidão e, sem políticas de inclusão, a desigualdade permaneceu."},
+{l:"m",q:"A capoeira, mistura de luta, dança e música, tem origem:",o:["Indígena, na Amazônia","Europeia, em Portugal","Afro-brasileira, criada por pessoas escravizadas","Asiática, no Japão"],a:2,e:"A capoeira nasceu da resistência de africanos escravizados no Brasil. A roda de capoeira foi reconhecida pela UNESCO como Patrimônio Cultural Imaterial da Humanidade em 2014."},
+{l:"m",q:"A Lei 10.639/2003 tornou obrigatório nas escolas o ensino de:",o:["Língua inglesa","História e cultura afro-brasileira","Educação financeira","Filosofia grega"],a:1,e:"A lei incluiu a história e a cultura afro-brasileira no currículo, para que a contribuição negra seja estudada como parte central da história do país."},
+{l:"m",q:"Segundo a Constituição de 1988, o crime de racismo é:",o:["Fiançável e prescreve em 5 anos","Apenas uma infração leve","Inafiançável e imprescritível","Permitido em alguns casos"],a:2,e:"A Constituição determina que o racismo é crime inafiançável e imprescritível: não há fiança e a punição não tem prazo para acontecer."},
+{l:"d",q:"Quem é a autora de “Quarto de Despejo”, diário publicado em 1960 sobre a vida na favela?",o:["Conceição Evaristo","Lélia Gonzalez","Carolina Maria de Jesus","Clementina de Jesus"],a:2,e:"Carolina Maria de Jesus, catadora de papel e moradora da favela do Canindé, em São Paulo, escreveu um dos livros brasileiros mais traduzidos e lidos no mundo."},
+{l:"d",q:"Abdias Nascimento, importante ativista e artista, fundou em 1944:",o:["O Teatro Experimental do Negro","A Academia Brasileira de Letras","O Carnaval do Rio de Janeiro","A Escola de Samba Mangueira"],a:0,e:"O Teatro Experimental do Negro (TEN) abriu espaço para atores negros e discutiu o racismo no Brasil. Abdias também foi deputado, senador e um dos maiores nomes do movimento negro."},
+{l:"d",q:"Qual afirmação sobre igualdade racial está correta?",o:["O racismo acabou com a Lei Áurea","Políticas como as cotas buscam reduzir desigualdades históricas","Não existe diferença de oportunidades entre grupos","Combater o racismo é responsabilidade só das vítimas"],a:1,e:"Após a abolição, a população negra ficou sem acesso a terra, educação e trabalho digno. Ações afirmativas, como as cotas, buscam reparar essas desigualdades, e combater o racismo é tarefa de toda a sociedade."}
+];
+var LV={f:["Fácil","t-f"],m:["Média","t-m"],d:["Difícil","t-d"]};
+var i=0,pts=0,done=false;
+function $(id){return document.getElementById(id)}
+function show(id){["start","game","end"].forEach(function(s){$(s).classList.toggle("hidden",s!==id)})}
+function start(){i=0;pts=0;show("game");render()}
+function render(){
+  var k=Q[i];done=false;
+  $("num").textContent="Pergunta "+(i+1)+" de "+Q.length;
+  $("lvl").textContent=LV[k.l][0];$("lvl").className="tag "+LV[k.l][1];
+  $("pts").textContent="Pontos: "+pts;
+  $("prog").style.width=(i/Q.length*100)+"%";
+  $("q").textContent=k.q;
+  var h="";k.o.forEach(function(t,n){h+='<button class="opt" data-n="'+n+'"><b>'+"ABCD"[n]+'</b><span></span></button>'});
+  $("opts").innerHTML=h;
+  var bs=$("opts").children;
+  for(var n=0;n<bs.length;n++){bs[n].lastChild.textContent=k.o[n];bs[n].onclick=pick}
+  $("fb").classList.add("hidden");$("next").classList.add("hidden");
+  $("next").textContent=i===Q.length-1?"Ver resultado":"Próxima pergunta";
+}
+function pick(e){
+  if(done)return;done=true;
+  var b=e.currentTarget,n=+b.getAttribute("data-n"),k=Q[i],ok=n===k.a;
+  var bs=$("opts").children;
+  for(var j=0;j<bs.length;j++)bs[j].disabled=true;
+  bs[k.a].classList.add("ok");
+  if(!ok)b.classList.add("no");
+  if(ok)pts++;
+  $("pts").textContent="Pontos: "+pts;
+  var f=$("fb");f.className="fb "+(ok?"ok":"no");
+  f.innerHTML="<strong></strong><span></span>";
+  f.firstChild.textContent=ok?"✅ Você acertou!":"❌ Você errou. Resposta certa: "+"ABCD"[k.a];
+  f.lastChild.textContent=k.e;
+  $("next").classList.remove("hidden");
+}
+function next(){i++;if(i<Q.length)render();else finish()}
+function finish(){
+  var p=Math.round(pts/Q.length*100);
+  $("pct").textContent=p+"%";
+  $("score").textContent="Você acertou "+pts+" de "+Q.length+" perguntas";
+  var m=p===100?"Perfeito! Você é referência em história e cultura afro-brasileira. Compartilhe esse conhecimento!":p>=70?"Muito bem! Você conhece bastante, continue aprendendo e valorizando essa história.":p>=40?"Bom começo! Revise as explicações e tente de novo para aprender ainda mais.":"Todo aprendizado começa em algum lugar. Tente novamente, a história merece ser conhecida!";
+  $("final").textContent=m;show("end");
+}
+$("go").onclick=start;$("next").onclick=next;$("again").onclick=start;
+</script>
+</body>
+</html
