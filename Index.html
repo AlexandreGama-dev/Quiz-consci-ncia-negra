@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz Consciência Negra</title>
+<style>
+:root{--bg:#120d0a;--card:#1e1713;--ink:#f6efe6;--mute:#b9aa98;--red:#d62828;--yel:#f7b500;--grn:#2a9d4f;--line:#3a2d24;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#faf3e8;--card:#fff;--ink:#1c130d;--mute:#6b5a4a;--line:#e4d6c3}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;line-height:1.5}
+.stripe{height:10px;background:repeating-linear-gradient(90deg,var(--red) 0 25%,var(--yel) 25% 50%,var(--grn) 50% 75%,#000 75% 100%)}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(1.6rem,6vw,2.3rem);margin:.2em 0;line-height:1.15}
+h1 span{color:var(--yel)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hidden{display:none}
+.btn{display:inline-block;border:0;border-radius:12px;padding:14px 24px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--yel);color:#1c130d;width:100%;margin-top:14px}
+.btn:hover{filter:brightness(1.08)}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--mute);gap:8px;flex-wrap:wrap}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:10px 0 18px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yel),var(--grn));transition:width .4s}
+.tag{padding:3px 10px;border-radius:20px;font-weight:700;font-size:.78rem;color:#1c130d}
+.t-f{background:var(--grn);color:#fff}.t-m{background:var(--yel)}.t-d{background:var(--red);color:#fff}
+.q{font-size:1.15rem;font-weight:700;margin:6px 0 16px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:transparent;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:1rem;cursor:pointer;font-family:inherit}
+.opt:hover:not(:disabled){border-color:var(--yel)}
+.opt b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-size:.85rem}
+.opt.ok{border-color:var(--grn);background:rgba(42,157,79,.18)}.opt.ok b{background:var(--grn);color:#fff}
+.opt.no{border-color:var(--red);background:rgba(214,40,40,.18)}.opt.no b{background:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-left:5px solid var(--yel);background:rgba(247,181,0,.1);border-radius:8px;padding:12px 14px;margin-top:8px}
+.
